@@ -1,0 +1,85 @@
+name: henji
+description: "Henji 痕迹 —— 中式纸质美学、离线优先、端到端零知识加密的个人日记应用。"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ------------------------------------------------------------------
+  # 核心与架构 (Core & Architecture)
+  # ------------------------------------------------------------------
+  cupertino_icons: ^1.0.8
+  get_it: ^8.0.0                # 服务定位器 / 依赖注入
+  equatable: ^2.0.5             # 实体与 Bloc 状态相等性
+  uuid: ^4.5.1                  # 实体 ID 生成
+  path: ^1.9.0                  # 跨平台路径拼接
+
+  # ------------------------------------------------------------------
+  # 状态管理 (State Management)
+  # ------------------------------------------------------------------
+  flutter_bloc: ^9.0.0          # Bloc / Cubit
+
+  # ------------------------------------------------------------------
+  # 本地加密存储 (Encrypted Local Storage)
+  # ------------------------------------------------------------------
+  sqflite_sqlcipher: ^3.0.0      # SQLCipher 透明 AES-256 数据库
+  flutter_secure_storage: ^9.2.2  # Keystore/Keyring 根密钥存储
+
+  # ------------------------------------------------------------------
+  # 富文本与图片处理 (Rich Text & Image)
+  # ------------------------------------------------------------------
+  flutter_quill: ^10.0.0         # 富文本 Delta 编辑器
+  flutter_image_compress: ^2.3.0  # 插图客户端压缩 (长边<=1080, q80)
+
+  # ------------------------------------------------------------------
+  # 云端与网络归档 (Cloud & Archive)
+  # ------------------------------------------------------------------
+  google_sign_in: ^6.2.1         # Google OAuth 2.0 授权
+  googleapis: ^13.0.0            # Drive v3 API
+  googleapis_auth: ^1.6.0       # OAuth 凭证 / AuthenticatedClient
+  http: ^1.2.0                  # googleapis 底层 HTTP 客户端
+  archive: ^3.6.1               # ZIP 打包归档
+  cryptography: ^2.7.0          # PBKDF2 派生 + AES-256-GCM 二次加密
+
+  # ------------------------------------------------------------------
+  # 安全与生物识别 (Security & Biometrics)
+  # ------------------------------------------------------------------
+  local_auth: ^2.3.0            # 指纹 / 面容解锁
+  bip39: ^1.0.6                 # 12 词 BIP-39 助记词生成与校验
+  crypto: ^3.0.3                # SHA-256 摘要 (恢复校验/密钥指纹)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+# --------------------------------------------------------------------
+# 静态资源：纸张材质纹理 (Paper Textures)
+# --------------------------------------------------------------------
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/papers/soft_paper.png    # 柔纸：极简微糙白纸
+    - assets/papers/wood_paper.png    # 木纸：护眼微黄木质纤维
+    - assets/papers/linen_paper.png   # 棉麻：素雅编织格纹
+    - assets/papers/dark_paper.png    # 深色纸：暗色模式纸质背景
+
+  # ------------------------------------------------------------------
+  # 中文字体（可选）：将 Noto Serif SC / Noto Sans SC 的 .ttf 放入
+  # assets/fonts/ 后取消注释，并在 app_typography.dart 中引用。
+  # ------------------------------------------------------------------
+  # fonts:
+  #   - family: NotoSerifSC
+  #     fonts:
+  #       - asset: assets/fonts/NotoSerifSC-Regular.otf
+  #       - asset: assets/fonts/NotoSerifSC-Bold.otf
+  #         weight: 700
+  #   - family: NotoSansSC
+  #     fonts:
+  #       - asset: assets/fonts/NotoSansSC-Regular.otf

@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # 骨架阶段允许 TODO 注释存在
+    todo: ignore
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    unnecessary_lambdas: true
+    avoid_redundant_argument_values: false
